@@ -1,0 +1,68 @@
+{
+  "name": "video-describer",
+  "version": "1.0.0",
+  "description": "Video Describer — Describe a YouTube video for accessibility purposes",
+  "author": "raptor",
+  "icon": "🎬",
+  "url": "https://github.com/taljazz/sapphire-video-describer",
+  "default_enabled": false,
+  "priority": 50,
+  "capabilities": {
+    "tools": [
+      "tools/video_describer.py"
+    ],
+    "settings": [
+      {
+        "key": "VIDEO_DESCRIBER_USE_GROK",
+        "label": "Use Grok as Primary",
+        "default": true,
+        "type": "boolean",
+        "help": "On = use Grok (default). Off = use Claude as primary provider."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_CLAUDE_API_KEY",
+        "label": "Claude API Key",
+        "default": "",
+        "type": "string",
+        "widget": "password",
+        "help": "Anthropic API key for Claude Vision. Get yours at console.anthropic.com."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_CLAUDE_MODEL",
+        "label": "Claude Model",
+        "default": "claude-sonnet-4-20250514",
+        "type": "string",
+        "help": "Claude model for vision (e.g. claude-sonnet-4-20250514)."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_GROK_API_KEY",
+        "label": "Grok API Key",
+        "default": "",
+        "type": "string",
+        "widget": "password",
+        "help": "xAI API key for Grok Vision. Get yours at console.x.ai."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_GROK_MODEL",
+        "label": "Grok Model",
+        "default": "grok-4-1-fast-reasoning",
+        "type": "string",
+        "help": "Grok model for vision (e.g. grok-4-1-fast-reasoning)."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_FALLBACK_ENABLED",
+        "label": "Auto-Fallback",
+        "default": true,
+        "type": "boolean",
+        "help": "Auto-fallback to the other provider if the primary fails."
+      },
+      {
+        "key": "VIDEO_DESCRIBER_MAX_TRANSCRIPT_CHARS",
+        "label": "Max Transcript Characters",
+        "default": 15000,
+        "type": "number",
+        "help": "Max transcript chars to send. Longer transcripts are compressed. Default 15000."
+      }
+    ]
+  }
+}
